@@ -1,18 +1,18 @@
 [
   {
-    "title": "Untitled Vessel I",
+    "title": "Deer",
     "year": "2026",
-    "medium": "Stoneware, Cone 6",
-    "dimensions": "8 × 8 × 12 in",
-    "image": "work1.jpg",
-    "description": "作品簡短說明或創作概念可以寫在這裡。"
+    "medium": "Engobe, Starworks clay, Glaze, Cone6",
+    "dimensions": "20 × 28 × 32 in",
+    "image": "689A4176",
+    "description": "A deer with restaurant logos on it."
   },
   {
-    "title": "Untitled Study II",
+    "title": "Lightning",
     "year": "2026",
-    "medium": "Mixed media, clay",
-    "dimensions": "10 × 6 × 14 in",
-    "image": "work2.jpg",
-    "description": "第二件作品的描述文字。"
+    "medium": "Engobe, Starworks clay, Cone6",
+    "dimensions": "16 × 7 × 14 in",
+    "image": "689A4238",
+    "description": "A cloud and lightning with restaurant logos on it。"
   }
 ]
