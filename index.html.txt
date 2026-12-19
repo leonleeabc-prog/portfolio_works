@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品集 | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Chikuang Lee</h1>
+    <p class="subtitle">Selected Works &amp; Archive</p>
+  </header>
+
+  <main>
+    <!-- 作品網格會由 JavaScript 自動讀取 works.json 填入這裡 -->
+    <div id="gallery" class="gallery-grid"></div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Chikuang Lee</p>
+  </footer>
+
+  <!-- 點擊圖片放大的燈箱視窗 -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close-btn">&times;</span>
+    <img id="lightbox-img" src="" alt="">
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script>
+    // 讀取 works.json 並自動產生作品卡片
+    fetch('works.json')
+      .then(response => response.json())
+      .then(works => {
+        const gallery = document.getElementById('gallery');
+        works.forEach(work => {
+          const card = document.createElement('div');
+          card.className = 'work-card';
+          card.onclick = () => openLightbox(work);
+
+          card.innerHTML = `
+            <div class="img-wrapper">
+              <img src="images/${work.image}" alt="${work.title}" loading="lazy">
+            </div>
+            <div class="work-info">
+              <h2>${work.title}</h2>
+              <p>${work.year} &middot; ${work.medium}</p>
+              <p class="dimensions">${work.dimensions}</p>
+            </div>
+          `;
+          gallery.appendChild(card);
+        });
+      })
+      .catch(err => console.error('無法讀取作品清單:', err));
+
+    // 開啟燈箱
+    function openLightbox(work) {
+      document.getElementById('lightbox-img').src = `images/${work.image}`;
+      document.getElementById('lightbox-caption').innerHTML = `
+        <strong>${work.title}</strong> (${work.year})<br>
+        ${work.medium} &mdash; ${work.dimensions}<br>
+        <span class="desc">${work.description || ''}</span>
+      `;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    // 關閉燈箱
+    function closeLightbox() {
+      document.getElementById('lightbox').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
