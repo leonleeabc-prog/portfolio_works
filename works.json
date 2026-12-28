@@ -4,7 +4,11 @@
     "year": "2026",
     "medium": "Engobe, Starworks clay, Glaze, Cone6",
     "dimensions": "20 × 28 × 32 in",
-    "image": "689A4176.jpg",
+    "images":[
+      "689A4176.jpg",
+      "689A4176.jpg",
+      "689A4176.jpg"
+      ],
     "description": "A deer with restaurant logos on it."
   },
   {
@@ -12,7 +16,11 @@
     "year": "2026",
     "medium": "Engobe, Starworks clay, Cone6",
     "dimensions": "16 × 7 × 14 in",
-    "image": "689A4238.jpg",
+    "images":[
+      "689A4238.jpg",
+      "689A4238.jpg",
+      "689A4238.jpg"
+    ],
     "description": "A cloud and lightning with restaurant logos on it."
   },
   {
@@ -20,7 +28,11 @@
     "year": "2026",
     "medium": "Engobe, Starworks clay, Cone6",
     "dimensions": "16 × 7 × 14 in",
-    "image": "689A4238.jpg",
+    "images":[
+    "689A4238.jpg",
+    "689A4238.jpg",
+    "689A4238.jpg"
+    ],
     "description": "A cloud and lightning with restaurant logos on it."
   },
   {
@@ -28,7 +40,11 @@
     "year": "2026",
     "medium": "Engobe, Starworks clay, Cone6",
     "dimensions": "16 × 7 × 14 in",
-    "image": "689A4238.jpg",
+    "images":[
+    "689A4238.jpg",
+    "689A4238.jpg",
+    "689A4238.jpg"
+    ],
     "description": "A cloud and lightning with restaurant logos on it."
   },
   {
@@ -36,7 +52,11 @@
     "year": "2026",
     "medium": "Engobe, Starworks clay, Cone6",
     "dimensions": "16 × 7 × 14 in",
-    "image": "689A4238.jpg",
+    "images":[
+    "689A4238.jpg",
+    "689A4238.jpg",
+    "689A4238.jpg"
+    ],
     "description": "A cloud and lightning with restaurant logos on it."
   }
 ]
