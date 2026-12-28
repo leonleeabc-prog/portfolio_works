@@ -132,3 +132,51 @@ footer {
   color: #333;
   cursor: pointer;
 }
+
+/* 多角度燈箱舞台與左右箭頭 */
+.lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: #1a1a1a;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+  z-index: 1010;
+}
+
+.nav-btn:hover {
+  background: rgba(235, 235, 235, 0.95);
+}
+
+.prev-btn {
+  left: 8px;
+}
+
+.next-btn {
+  right: 8px;
+}
+
+.lightbox-counter {
+  font-size: 12px;
+  color: #666;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
