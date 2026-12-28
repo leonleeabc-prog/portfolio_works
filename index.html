@@ -8,13 +8,66 @@
 </head>
 <body>
 
-  <header>
-    <h1>Chikuang Lee</h1>
-    <p class="subtitle">Selected Works &amp; Archive</p>
+  <!-- 頂部導覽列：左邊名字、右邊三個按鈕 -->
+  <header class="site-header">
+    <h1 class="site-title" onclick="switchTab('works')">Chikuang Lee</h1>
+    <nav class="site-nav">
+      <button class="nav-link active" data-tab="works" onclick="switchTab('works')">Works</button>
+      <button class="nav-link" data-tab="exhibitions" onclick="switchTab('exhibitions')">Selected Exhibitions</button>
+      <button class="nav-link" data-tab="info" onclick="switchTab('info')">Info</button>
+    </nav>
   </header>
 
   <main>
-    <div id="gallery" class="gallery-grid"></div>
+    <!-- 1. 作品區塊 (Works) -->
+    <section id="works" class="tab-section active">
+      <div id="gallery" class="gallery-grid"></div>
+    </section>
+
+    <!-- 2. 展覽經歷區塊 (Selected Exhibitions) -->
+    <section id="exhibitions" class="tab-section">
+      <div class="content-block">
+        <h2>Selected Exhibitions</h2>
+        <ul class="cv-list">
+          <li>
+            <span class="year">2026</span>
+            <span class="detail">Artist Residency &amp; Talk, Starworks, Star, NC</span>
+          </li>
+          <li>
+            <span class="year">2025</span>
+            <span class="detail">Golden Ceramic Awards (金陶獎), Taiwan</span>
+          </li>
+          <li>
+            <span class="year">2024</span>
+            <span class="detail">填寫其他展覽名稱、地點或駐村紀錄</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. 個人資訊與聯絡方式區塊 (Info) -->
+    <section id="info" class="tab-section">
+      <div class="content-block">
+        <h2>About</h2>
+        <p class="bio-text">
+          這裡可以放你的簡短藝術家自述（Artist Statement）或個人簡介。例如你的創作媒材（陶瓷、混合媒材、雕塑）、關注的主題與目前居住地。
+        </p>
+
+        <h2>Education</h2>
+        <ul class="cv-list">
+          <li>
+            <span class="year">MFA</span>
+            <span class="detail">Ceramics, Applied Arts Graduate Institute, National Tainan University of the Arts (TNNUA)</span>
+          </li>
+        </ul>
+
+        <h2>Contact</h2>
+        <p class="contact-links">
+          Email: <a href="mailto:your-email@example.com">your-email@example.com</a><br>
+          Instagram: <a href="https://instagram.com/yourhandle" target="_blank">@yourhandle</a>
+        </p>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -36,16 +89,32 @@
   </div>
 
   <script>
+    // 切換頂部頁籤 (Works / Selected Exhibitions / Info)
+    function switchTab(tabId) {
+      // 切換內容區塊顯示
+      document.querySelectorAll('.tab-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(tabId).classList.add('active');
+
+      // 切換頂部按鈕的底線樣式
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      // 切換後回到頁面最上方
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 讀取 works.json 並產生作品卡片（保留原本的多角度功能）
     let currentWorkImages = [];
     let currentIndex = 0;
 
-    // 讀取 works.json 並產生作品卡片
     fetch('works.json')
       .then(response => response.json())
       .then(works => {
         const gallery = document.getElementById('gallery');
         works.forEach(work => {
-          // 同時支援新的 images 陣列與舊的單張 image 欄位
           const imgs = work.images && work.images.length > 0 ? work.images : [work.image];
           const coverImg = imgs[0];
 
@@ -68,7 +137,6 @@
       })
       .catch(err => console.error('無法讀取作品清單:', err));
 
-    // 開啟燈箱
     function openLightbox(work, imgs) {
       currentWorkImages = imgs;
       currentIndex = 0;
@@ -82,7 +150,6 @@
       document.getElementById('lightbox').style.display = 'flex';
     }
 
-    // 更新目前顯示的照片與箭頭狀態
     function updateLightboxImage() {
       const imgEl = document.getElementById('lightbox-img');
       const prevBtn = document.getElementById('prev-btn');
@@ -103,21 +170,18 @@
       }
     }
 
-    // 左右切換照片
     function changeSlide(step) {
       if (currentWorkImages.length <= 1) return;
       currentIndex = (currentIndex + step + currentWorkImages.length) % currentWorkImages.length;
       updateLightboxImage();
     }
 
-    // 關閉燈箱
     function closeLightbox(event) {
       if (!event || event.target.id === 'lightbox' || event.target.classList.contains('close-btn')) {
         document.getElementById('lightbox').style.display = 'none';
       }
     }
 
-    // 鍵盤左右鍵切換 & Esc 關閉
     document.addEventListener('keydown', (e) => {
       const lightbox = document.getElementById('lightbox');
       if (lightbox.style.display !== 'flex') return;
@@ -126,7 +190,6 @@
       if (e.key === 'Escape') closeLightbox();
     });
 
-    // 手機觸控左右滑動
     let touchStartX = 0;
     let touchEndX = 0;
     const lightboxStage = document.querySelector('.lightbox-stage');
