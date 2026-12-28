@@ -1,9 +1,10 @@
+HTML
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>作品集 | Portfolio</title>
+  <title>Chikuang Lee | Portfolio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,7 +15,6 @@
   </header>
 
   <main>
-    <!-- 作品網格會由 JavaScript 自動讀取 works.json 填入這裡 -->
     <div id="gallery" class="gallery-grid"></div>
   </main>
 
@@ -22,27 +22,41 @@
     <p>&copy; 2026 Chikuang Lee</p>
   </footer>
 
-  <!-- 點擊圖片放大的燈箱視窗 -->
-  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <span class="close-btn">&times;</span>
-    <img id="lightbox-img" src="" alt="">
-    <div id="lightbox-caption" class="lightbox-caption"></div>
+  <!-- 點擊圖片放大的燈箱視窗（支援多角度切換） -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <span class="close-btn" onclick="closeLightbox()">&times;</span>
+
+    <div class="lightbox-stage" onclick="event.stopPropagation()">
+      <button id="prev-btn" class="nav-btn prev-btn" onclick="changeSlide(-1)" aria-label="Previous image">&#10094;</button>
+      <img id="lightbox-img" src="" alt="">
+      <button id="next-btn" class="nav-btn next-btn" onclick="changeSlide(1)" aria-label="Next image">&#10095;</button>
+    </div>
+
+    <div id="lightbox-counter" class="lightbox-counter"></div>
+    <div id="lightbox-caption" class="lightbox-caption" onclick="event.stopPropagation()"></div>
   </div>
 
   <script>
-    // 讀取 works.json 並自動產生作品卡片
+    let currentWorkImages = [];
+    let currentIndex = 0;
+
+    // 讀取 works.json 並產生作品卡片
     fetch('works.json')
       .then(response => response.json())
       .then(works => {
         const gallery = document.getElementById('gallery');
         works.forEach(work => {
+          // 同時支援新的 images 陣列與舊的單張 image 欄位
+          const imgs = work.images && work.images.length > 0 ? work.images : [work.image];
+          const coverImg = imgs[0];
+
           const card = document.createElement('div');
           card.className = 'work-card';
-          card.onclick = () => openLightbox(work);
+          card.onclick = () => openLightbox(work, imgs);
 
           card.innerHTML = `
             <div class="img-wrapper">
-              <img src="images/${work.image}" alt="${work.title}" loading="lazy">
+              <img src="images/${coverImg}" alt="${work.title}" loading="lazy">
             </div>
             <div class="work-info">
               <h2>${work.title}</h2>
@@ -56,8 +70,11 @@
       .catch(err => console.error('無法讀取作品清單:', err));
 
     // 開啟燈箱
-    function openLightbox(work) {
-      document.getElementById('lightbox-img').src = `images/${work.image}`;
+    function openLightbox(work, imgs) {
+      currentWorkImages = imgs;
+      currentIndex = 0;
+      updateLightboxImage();
+
       document.getElementById('lightbox-caption').innerHTML = `
         <strong>${work.title}</strong> (${work.year})<br>
         ${work.medium} &mdash; ${work.dimensions}<br>
@@ -66,10 +83,66 @@
       document.getElementById('lightbox').style.display = 'flex';
     }
 
-    // 關閉燈箱
-    function closeLightbox() {
-      document.getElementById('lightbox').style.display = 'none';
+    // 更新目前顯示的照片與箭頭狀態
+    function updateLightboxImage() {
+      const imgEl = document.getElementById('lightbox-img');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const counter = document.getElementById('lightbox-counter');
+
+      imgEl.src = `images/${currentWorkImages[currentIndex]}`;
+
+      if (currentWorkImages.length > 1) {
+        prevBtn.style.display = 'flex';
+        nextBtn.style.display = 'flex';
+        counter.textContent = `${currentIndex + 1} / ${currentWorkImages.length}`;
+        counter.style.display = 'block';
+      } else {
+        prevBtn.style.display = 'none';
+        nextBtn.style.display = 'none';
+        counter.style.display = 'none';
+      }
     }
+
+    // 左右切換照片
+    function changeSlide(step) {
+      if (currentWorkImages.length <= 1) return;
+      currentIndex = (currentIndex + step + currentWorkImages.length) % currentWorkImages.length;
+      updateLightboxImage();
+    }
+
+    // 關閉燈箱
+    function closeLightbox(event) {
+      if (!event || event.target.id === 'lightbox' || event.target.classList.contains('close-btn')) {
+        document.getElementById('lightbox').style.display = 'none';
+      }
+    }
+
+    // 鍵盤左右鍵切換 & Esc 關閉
+    document.addEventListener('keydown', (e) => {
+      const lightbox = document.getElementById('lightbox');
+      if (lightbox.style.display !== 'flex') return;
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // 手機觸控左右滑動
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const lightboxStage = document.querySelector('.lightbox-stage');
+
+    lightboxStage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightboxStage.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        changeSlide(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
   </script>
 
 </body>
