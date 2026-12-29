@@ -5,11 +5,11 @@
     "medium": "Engobe, Starworks clay, Glaze, Cone6",
     "dimensions": "20 × 28 × 32 in",
     "images":[
-	"689A4176.jpg",
-	"689A4195.jpg",
-	"689A4207.jpg",
-	"689A4217.jpg",
-	"689A4224.jpg"
+	"deer/689A4176.jpg",
+	"deer/689A4195.jpg",
+	"deer/689A4207.jpg",
+	"deer/689A4217.jpg",
+	"deer/689A4224.jpg"
       ],
     "description": "A deer with restaurant logos on it."
   },
@@ -19,12 +19,12 @@
     "medium": "Engobe, Starworks clay, Cone6",
     "dimensions": "16 × 7 × 14 in",
     "images":[
-	"689A4238.jpg",
-	"689A4255.jpg",
-	"689A4264.jpg",
-	"689A4268.jpg",
-	"689A4273.jpg",
-	"689A4275.jpg"
+	"lightning/689A4238.jpg",
+	"lightning/689A4255.jpg",
+	"lightning/689A4264.jpg",
+	"lightning/689A4268.jpg",
+	"lightning/689A4273.jpg",
+	"lightning/689A4275.jpg"
     ],
     "description": "A cloud and lightning with restaurant logos on it."
   },
@@ -34,11 +34,11 @@
     "medium": "Starworks clay, Raku firing",
     "dimensions": "6 × 3 × 2 in each (total 5 pieces)",
     "images":[
-	"689A4299.jpg",
-	"689A4309.jpg",
-	"689A4317.jpg",
-	"689A4326.jpg",
-	"689A4333.jpg"
+	"heart/689A4299.jpg",
+	"heart/689A4309.jpg",
+	"heart/689A4317.jpg",
+	"heart/689A4326.jpg",
+	"heart/689A4333.jpg"
     ],
     "description": "Five hearts, represents the HP level in video game."
   },
@@ -48,11 +48,11 @@
     "medium": "Found objects, acrylic paint, Starworks clay, Cone6",
     "dimensions": "16 × 15 × 2 in",
     "images":[
-	"689A4342.jpg",
-	"689A4345.jpg",
-	"689A4347.jpg",
-	"689A4347.jpg",
-	"689A4358.jpg"
+	"shield/689A4342.jpg",
+	"shield/689A4345.jpg",
+	"shield/689A4347.jpg",
+	"shield/689A4347.jpg",
+	"shield/689A4358.jpg"
     ],
     "description": "A wearable, car-shaped shield with logos on it."
   },
@@ -62,10 +62,10 @@
     "medium": "Found objects, acrylic paint, Starworks clay, Cone6",
     "dimensions": "18 × 4 × 3 in",
     "images":[
-	"689A4364.jpg",
-	"689A4375.jpg",
-	"689A4388.jpg",
-	"689A4404.jpg"
+	"sword/689A4364.jpg",
+	"sword/689A4375.jpg",
+	"sword/689A4388.jpg",
+	"sword/689A4404.jpg"
     ],
     "description": "A wearable, car-shaped sword with logos on it."
   }
